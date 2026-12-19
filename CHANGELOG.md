@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- The CLI requires `markdown-presentation` 0.5.1 or later in the 0.5 series.
+- Windows builds use static-php-cli 3.0.1. The document checks use Open XML SDK 3.5.1.
+
 ## [0.2.2] - 2026-11-23
 
 ### Changed
