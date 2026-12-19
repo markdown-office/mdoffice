@@ -35,7 +35,12 @@ if (!is_dir(dirname($target))) {
     mkdir(dirname($target), 0o777, true);
 }
 
-file_put_contents($target, $phar);
+if (file_put_contents($target, $phar) !== strlen($phar)) {
+    fwrite(STDERR, sprintf("Could not write PHPStan to %s.\n", $target));
+
+    exit(1);
+}
+
 chmod($target, 0o755);
 
 printf("PHPStan %s written to %s.\n", $version, $target);
