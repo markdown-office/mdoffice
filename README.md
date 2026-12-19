@@ -145,7 +145,7 @@ the project allows it:
 ```json
 {
     "require": {
-        "markdown-office/mdoffice": "^0.2"
+        "markdown-office/mdoffice": "^0.3"
     },
     "config": {
         "allow-plugins": {
