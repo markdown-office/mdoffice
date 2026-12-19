@@ -32,11 +32,11 @@ final class Application
      * tag against the changelog rather than against it.
      *
      * Independent of the libraries on purpose: a CLI-only change is a reason to
-     * release, and one version across three repositories would mean a Word-only fix
+     * release, and one version across all repositories would mean a Word-only fix
      * forces a presentation release. What the libraries are is in
      * {@see self::version()}, read from the lock rather than declared here.
      */
-    public const VERSION = '0.2.2';
+    public const VERSION = '0.3.0';
 
     /** Exit code for a run that did what it was asked. */
     public const SUCCESS = 0;
@@ -74,6 +74,7 @@ final class Application
     private const LIBRARIES = [
         'markdown-office/markdown-word',
         'markdown-office/markdown-presentation',
+        'markdown-office/commonmark-generic-directives',
     ];
 
     private readonly Streams $streams;

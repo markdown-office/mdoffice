@@ -4,11 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.3.0] - 2026-12-19
 
 ### Changed
 
-- The CLI requires `markdown-presentation` 0.5.1 or later in the 0.5 series.
+- The CLI uses Word and Presentation 0.6 with directives 0.5. Inline directives
+  require brackets. Bare names such as `:brand`, `:brand{bold}` and `:D` stay in
+  the text. To apply a style, write `:style[Hello]{bold}`. Word still accepts
+  `::toc` on its own line. The `--version` output now includes the directives parser.
 - Windows builds use static-php-cli 3.0.1. The document checks use Open XML SDK 3.5.1.
 
 ## [0.2.2] - 2026-11-23
@@ -628,6 +631,7 @@ returned, and it calls the libraries rather than reimplementing any of them.
   the APIs it uses are in no released version of that library yet. The README says
   so, and says what to put in a consumer's `composer.json`.
 
+[0.3.0]: https://github.com/markdown-office/mdoffice/releases/tag/v0.3.0
 [0.2.2]: https://github.com/markdown-office/mdoffice/releases/tag/v0.2.2
 [0.2.1]: https://github.com/markdown-office/mdoffice/releases/tag/v0.2.1
 [0.2.0]: https://github.com/markdown-office/mdoffice/releases/tag/v0.2.0

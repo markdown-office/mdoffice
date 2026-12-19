@@ -247,7 +247,7 @@ xattr -d com.apple.quarantine mdoffice
 Or fetch it with `curl` in the first place, and there is no dialog:
 
 ```bash
-curl -L -o mdoffice https://github.com/markdown-office/mdoffice/releases/latest/download/mdoffice-0.2.2-macos-arm64
+curl -L -o mdoffice https://github.com/markdown-office/mdoffice/releases/latest/download/mdoffice-0.3.0-macos-arm64
 ```
 
 ### Why the libraries are resolved through `path` repositories
@@ -259,36 +259,18 @@ clone needs its siblings beside it. An installed copy never sees them: Composer
 reads `repositories` from the root package only, so the two libraries are resolved
 from Packagist instead.
 
-Each `path` repository also declares the version its sibling is taken to be — `0.5.x-dev`
-for both halves, against the `^0.5` the manifest requires of each. The number is the
-branch-alias
-form of the line the sibling is on, so a stable-preferring resolve takes the
-sibling's code rather than the tag, and it satisfies the constraint, which `dev-main`
-would not. Without it the resolve fails outright: a `path` repository is
-canonical, so the branch it offers is the only one that counts, and `dev-main` matches
-no constraint.
+Both paths declare version `0.6.x-dev` so they satisfy the `^0.6` requirements.
+A checkout identified only as `dev-main` would fail dependency resolution. The CLI
+also requires directives `^0.5` so Composer installs and standalone builds both
+keep bare names such as `:brand` and emoticons such as `:D` as ordinary text.
 
-`tools/build-phar.php` rewrites them to `vcs` for the build, because a relative
-path resolves differently once the manifest is staged.
+The CLI leaves `composer.lock` out of version control because the lock records
+the commits checked out beside it. When building the PHAR, `tools/build-phar.php`
+replaces both relative paths with `vcs` repositories and selects the newest
+published release in each required series. It rejects a branch in the archive.
 
-A clone needs its siblings beside it, because that is what the `path` entries point at.
-The same is why there is no committed `composer.lock`: it would record whichever
-branches those two checkouts happened to be on, rather than anything this repository
-chose. The three libraries commit none either, and `tools/build-phar.php` stages the
-manifest with the two rewritten as `vcs` for the same reason — a relative path resolves
-differently once the manifest has been staged, and a lock built against `path`
-repositories points at a directory that is not there.
-
-So a released archive holds a **published release** of each library: the build asks
-for the series the manifest names — `^0.5` for each of the two halves — and takes the
-newest release
-in it, so `--version` names a version a reader can look up rather than a branch that
-moves. The build refuses a requirement that names no series, and refuses an archive
-whose libraries came back as a branch.
-
-Which means the libraries have to be released before this one is: a `v0.2.2` of
-`mdoffice` holds the `v0.5.0` of `markdown-word` and the `v0.5.1` of
-`markdown-presentation` that existed when the build ran, and no later.
+Release the libraries first. The CLI 0.3.0 archive needs at least version 0.6.0
+of both Word and Presentation.
 
 ## Development
 

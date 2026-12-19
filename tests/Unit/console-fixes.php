@@ -172,6 +172,17 @@ it('writes the same document to a pipe as to a file', function () {
     expect(documentBody($piped['out']))->toBe(documentBody((string) file_get_contents($toFile)));
 });
 
+it('keeps bare names beside a working Word table of contents', function () {
+    $prose = 'Hello :D :name :name{bold}';
+    $path = inputFile('prose.md', "::toc\n\n# Overview\n\n{$prose}\n");
+    $run = runCli(['word', $path, '-o', '-']);
+
+    expect($run['code'])->toBe(0);
+    $body = documentBody($run['out']);
+    expect($body)->toContain(' TOC ')
+        ->and(strip_tags($body))->toContain($prose);
+});
+
 /** The `word/document.xml` out of a `.docx`, as bytes. */
 function documentBody(string $docx): string
 {
