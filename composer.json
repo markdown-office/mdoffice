@@ -27,7 +27,7 @@
         "ext-mbstring": "*",
         "ext-xmlwriter": "*",
         "ext-zip": "*",
-        "markdown-office/markdown-presentation": "^0.5",
+        "markdown-office/markdown-presentation": "^0.5.1",
         "markdown-office/markdown-word": "^0.5",
         "php": "^8.2"
     },
@@ -56,7 +56,7 @@
         "symfony/yaml": ">=8.0"
     },
     "require-dev": {
-        "pestphp/pest": "^5.0"
+        "pestphp/pest": "^5.4.0"
     },
     "minimum-stability": "dev",
     "prefer-stable": true,

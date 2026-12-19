@@ -12,8 +12,8 @@ declare(strict_types=1);
  * Usage: php tools/install-phpstan.php
  */
 
-$version = '2.3.1';
-$sha256 = '85157dba3d95d77ca603d2b7303aa78a538f9e3b56ccad07dd794c53aa96d1ae';
+$version = '2.4.0';
+$sha256 = '1c11abdb3f030d51decea6c533be6d1f7145c672a06bb1213e466857c2a57b76';
 $target = dirname(__DIR__) . '/tmp/phpstan.phar';
 
 if (is_file($target) && hash_file('sha256', $target) === $sha256) {
@@ -35,7 +35,12 @@ if (!is_dir(dirname($target))) {
     mkdir(dirname($target), 0o777, true);
 }
 
-file_put_contents($target, $phar);
+if (file_put_contents($target, $phar) !== strlen($phar)) {
+    fwrite(STDERR, sprintf("Could not write PHPStan to %s.\n", $target));
+
+    exit(1);
+}
+
 chmod($target, 0o755);
 
 printf("PHPStan %s written to %s.\n", $version, $target);
