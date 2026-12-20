@@ -72,6 +72,15 @@ function deckSlides(string $path): array
     return $texts;
 }
 
+it('keeps bare names and emoticons as slide text', function () {
+    $prose = 'Hello :D :name :name{bold}';
+    $source = deckFile("# Overview\n\n{$prose}\n");
+    $target = Scratch::path('prose', '.pptx');
+
+    expect(runCli(['slides', $source, '-o', $target])['code'])->toBe(0);
+    expect(deckSlides($target)[0])->toContain($prose);
+});
+
 /**
  * Write a deck into the scratch area and hand its path back.
  */

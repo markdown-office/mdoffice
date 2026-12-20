@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use MarkdownOffice\Console\Application;
+
 /**
  * Comments here are claims, and a false one costs more than no comment: a reader
  * who trusts "reverse order puts a directory ahead of its children" will not look
@@ -93,9 +95,6 @@ it('does not claim again what the code does not do', function (string $claim) {
     'a released archive holds whatever was on a branch' => 'is whatever `dev-main` of each',
     'a consumer has to relax the stability the install does not need' => 'installing it needs `minimum-stability: dev`',
     'there are three platforms and no more' => 'A macOS arm64, a Linux x86-64 and a Windows x64',
-    // The phrase moves with the release: `^0.2` is what this one carries, and
-    // `^0.3` is the series that has nothing in it yet.
-    'the consumer is told to require a series this release does not carry' => 'markdown-office/mdoffice": "^0.3',
     'a theme the command writes is one a deck can be drawn in' => 'A theme the command writes is a theme the library can draw a deck in',
     'the theme this command writes is one a deck can be drawn in' => 'The theme this command writes is one a deck can be drawn in',
     'the theme says the page came from the background whatever the deck holds' => 'the page from the background',
@@ -104,6 +103,13 @@ it('does not claim again what the code does not do', function (string $claim) {
     'the colours of a deck that is not drawn in its own theme are read off its slides alone' => 'below were read off its slides:',
     'a class points at a method of its own that it does not have' => '{@see self::notCompared()}',
 ]);
+
+it('shows the current CLI release series in the Composer installation example', function () {
+    [$major, $minor] = explode('.', Application::VERSION);
+    $readme = (string) file_get_contents(dirname(__DIR__, 2) . '/README.md');
+
+    expect($readme)->toContain(sprintf('"markdown-office/mdoffice": "^%s.%s"', $major, $minor));
+});
 
 it('does not tell a reader the package is not on Packagist, because it is', function () {
     // The install section is where a reader looks first, and the Composer install

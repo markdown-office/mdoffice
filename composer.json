@@ -27,8 +27,9 @@
         "ext-mbstring": "*",
         "ext-xmlwriter": "*",
         "ext-zip": "*",
-        "markdown-office/markdown-presentation": "^0.5.1",
-        "markdown-office/markdown-word": "^0.5",
+        "markdown-office/commonmark-generic-directives": "^0.5",
+        "markdown-office/markdown-presentation": "^0.6",
+        "markdown-office/markdown-word": "^0.6",
         "php": "^8.2"
     },
     "repositories": [
@@ -37,7 +38,7 @@
             "url": "../markdown-presentation",
             "options": {
                 "versions": {
-                    "markdown-office/markdown-presentation": "0.5.x-dev"
+                    "markdown-office/markdown-presentation": "0.6.x-dev"
                 }
             }
         },
@@ -46,7 +47,7 @@
             "url": "../markdown-word",
             "options": {
                 "versions": {
-                    "markdown-office/markdown-word": "0.5.x-dev"
+                    "markdown-office/markdown-word": "0.6.x-dev"
                 }
             }
         }
